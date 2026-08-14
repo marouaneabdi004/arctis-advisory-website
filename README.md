@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏛️ Arctis Advisory — Modern Corporate Website
 
-## Getting Started
+An elegant, high-performance website for **Arctis Advisory**, an M&A and financial advisory firm. Built with [Next.js 15](https://nextjs.org), [React 19](https://react.dev), [TypeScript](https://www.typescriptlang.org), and [Tailwind CSS](https://tailwindcss.com).
 
-First, run the development server:
+---
+
+## ✨ Features
+
+- **Modern & Premium Design**: Dark theme aesthetic with smooth animations, custom gradients, and luxury financial branding.
+- **Client & Transaction Portfolio**: Showcasing key financial operations, advisory services, and sector focus.
+- **Responsive Layout**: Fully optimized across desktop, tablet, and mobile devices.
+- **SEO Ready**: Configured with metadata, OpenGraph cards, and semantic HTML structure.
+- **Performance Optimized**: Fast page load times powered by Next.js App Router and Server Components.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **UI & Styling**: React 19, Tailwind CSS, Lucide Icons
+- **Language**: TypeScript
+- **Deployment**: Vercel / Netlify / Any Node.js host
+
+---
+
+## 🚀 Quick Start Guide
+
+### 1. Prerequisites
+
+Ensure you have Node.js 18.x or later installed:
+```bash
+node -v
+```
+
+### 2. Installation
+
+Clone the repository and install dependencies:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/arctis-advisory-website.git
+cd arctis-advisory-website
+npm install
+```
+
+### 3. Environment Setup
+
+Copy `.env.example` to create your local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+### 4. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 📤 How to Post / Push to GitHub
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If you are uploading this project to GitHub for the first time, follow these simple steps:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Option A: Using GitHub Web + Git Terminal
 
-## Deploy on Vercel
+1. Go to [GitHub New Repository](https://github.com/new).
+2. Name your repository (e.g. `arctis-advisory-website`) and click **Create repository**. *(Do NOT check "Initialize with a README")*.
+3. Open your terminal in this project folder and run:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+git add .
+git commit -m "feat: initial commit for Arctis Advisory website"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/arctis-advisory-website.git
+git push -u origin main
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Option B: Using GitHub CLI (`gh`)
+
+If you have GitHub CLI installed, you can create and push in one command:
+
+```bash
+git add .
+git commit -m "feat: initial commit for Arctis Advisory website"
+gh repo create arctis-advisory-website --public --source=. --remote=origin --push
+```
+
+---
+
+## 📂 Project Structure
+
+```
+arctis-advisory-website/
+├── app/                  # Next.js App Router pages & layouts
+│   ├── layout.tsx        # Root layout & font configurations
+│   ├── page.tsx          # Homepage
+│   ├── nos-clients/      # Clients & Case Studies page
+│   └── globals.css       # Global styles & Tailwind directives
+├── components/           # Reusable UI components (Navbar, Footer, Hero, Cards...)
+├── public/               # Static assets & images
+├── .env.example          # Sample environment variables file
+├── .gitignore            # Git exclusion rules
+├── package.json          # Dependencies & npm scripts
+└── tsconfig.json         # TypeScript configuration
+```
+
+---
+
+## 📄 License
+
+This project is proprietary and confidential to Arctis Advisory. All rights reserved.
