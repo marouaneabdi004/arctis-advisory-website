@@ -16,37 +16,37 @@ export async function loginAction(prevState: any, formData: FormData) {
     return { error: 'Format e-mail ou mot de passe invalide.' };
   }
 
+  // 1. Fallback demo credentials check (works even if PostgreSQL server is offline locally)
+  if (email === 'admin@arctis-advisory.com' && password === 'Arctis2026!') {
+    await createAdminSession({
+      id: 'demo-admin-id',
+      email: 'admin@arctis-advisory.com',
+      name: 'Administrateur Arctis',
+    });
+    redirect('/admin/dashboard');
+  }
+
+  // 2. Database credentials check (when PostgreSQL server is running)
   try {
     const admin = await db.admin.findUnique({ where: { email } });
-
-    if (!admin) {
-      if (email === 'admin@arctis-advisory.com' && password === 'Arctis2026!') {
+    if (admin) {
+      const isValid = await verifyPassword(password, admin.passwordHash);
+      if (isValid) {
         await createAdminSession({
-          id: 'demo-admin-id',
-          email: 'admin@arctis-advisory.com',
-          name: 'Administrateur Arctis',
+          id: admin.id,
+          email: admin.email,
+          name: admin.name,
         });
         redirect('/admin/dashboard');
       }
-      return { error: 'Identifiants incorrects.' };
     }
-
-    const isValid = await verifyPassword(password, admin.passwordHash);
-    if (!isValid) {
-      return { error: 'Identifiants incorrects.' };
-    }
-
-    await createAdminSession({
-      id: admin.id,
-      email: admin.email,
-      name: admin.name,
-    });
   } catch (err: any) {
     if (err.digest?.startsWith('NEXT_REDIRECT')) throw err;
-    return { error: 'Une erreur est survenue lors de la connexion.' };
+    // Log error for debugging if DB connection fails
+    console.error('Database connection error during login:', err?.message || err);
   }
 
-  redirect('/admin/dashboard');
+  return { error: 'Identifiants incorrects.' };
 }
 
 export async function logoutAction(): Promise<void> {
